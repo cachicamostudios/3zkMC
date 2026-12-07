@@ -89,6 +89,15 @@
     ]
   },
   {
+    "name": "Quad Car",
+    "gumroad": "jfppel",
+    "images": [
+      "quad_car_1.webp",
+      "quad_car_2.webp",
+      "quad_car_3.webp"
+    ]
+  },
+  {
     "name": "Bigger Netherite Farm",
     "gumroad": "wkjlkg",
     "images": [
