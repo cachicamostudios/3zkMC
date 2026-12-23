@@ -73,6 +73,7 @@
     "name": "Big Boy Train",
     "gumroad": "tgxoe",
     "price": "€0.99",
+    "productPage": true,
     "images": [
       "big_boy_train_1.webp",
       "big_boy_train_2.webp",

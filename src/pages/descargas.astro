@@ -8,9 +8,12 @@ import schematics from '../data/schematics.json';
 // Las tarjetas salen de src/data/schematics.json. Añadir un schematic es
 // añadir una entrada allí: nombre, slug de Gumroad y las imágenes, que viven
 // en public/schematics/. `price` es opcional: sin él, el botón dice "free".
-// El orden del archivo es el orden en la página.
+// `productPage: true` lleva a la ficha completa de Gumroad (descripción y
+// requisitos) en vez de al checkout; data-gumroad-ignore evita que gumroad.js
+// la abra en un modal. El orden del archivo es el orden en la página.
 const img = (file: string) => `/schematics/${encodeURI(file)}`;
-const gumroad = (slug: string) => `https://3zkmcuser.gumroad.com/l/${slug}?wanted=true`;
+const gumroad = (slug: string, productPage = false) =>
+  `https://3zkmcuser.gumroad.com/l/${slug}${productPage ? '' : '?wanted=true'}`;
 ---
 <Page
   title="Descargas de Esquemáticos Minecraft - 3zkMC"
@@ -39,7 +42,7 @@ const gumroad = (slug: string) => `https://3zkmcuser.gumroad.com/l/${slug}?wante
           ))}
         </div>
         <h3>{s.name}</h3>
-        <a class="gumroad-button" href={gumroad(s.gumroad)}>Get schematic — {s.price ?? 'free'}</a>
+        <a class="gumroad-button" href={gumroad(s.gumroad, s.productPage)} data-gumroad-ignore={s.productPage ? 'true' : undefined}>Get schematic — {s.price ?? 'free'}</a>
       </div>
     ))}
   </div>
