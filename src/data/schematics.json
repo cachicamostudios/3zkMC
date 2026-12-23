@@ -70,6 +70,18 @@
     ]
   },
   {
+    "name": "Big Boy Train",
+    "gumroad": "tgxoe",
+    "price": "€0.99",
+    "images": [
+      "big_boy_train_1.webp",
+      "big_boy_train_2.webp",
+      "big_boy_train_3.webp",
+      "big_boy_train_4.webp",
+      "big_boy_train_5.webp"
+    ]
+  },
+  {
     "name": "Red Baron Plane",
     "gumroad": "rrgpuk",
     "images": [

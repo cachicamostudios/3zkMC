@@ -7,7 +7,8 @@ import schematics from '../data/schematics.json';
 
 // Las tarjetas salen de src/data/schematics.json. Añadir un schematic es
 // añadir una entrada allí: nombre, slug de Gumroad y las imágenes, que viven
-// en public/schematics/. El orden del archivo es el orden en la página.
+// en public/schematics/. `price` es opcional: sin él, el botón dice "free".
+// El orden del archivo es el orden en la página.
 const img = (file: string) => `/schematics/${encodeURI(file)}`;
 const gumroad = (slug: string) => `https://3zkmcuser.gumroad.com/l/${slug}?wanted=true`;
 ---
@@ -23,7 +24,7 @@ const gumroad = (slug: string) => `https://3zkmcuser.gumroad.com/l/${slug}?wante
 
   <div class="newsletter-cta">
     <div class="cta-text">
-      <div class="cta-title">Every schematic here is free</div>
+      <div class="cta-title">Almost every schematic here is free</div>
       <div class="cta-sub">The newsletter is where the new ones land first &mdash; plus build guides and Project Sphere updates.</div>
     </div>
     <a href="/newsletter">Subscribe &#9654;</a>
@@ -38,7 +39,7 @@ const gumroad = (slug: string) => `https://3zkmcuser.gumroad.com/l/${slug}?wante
           ))}
         </div>
         <h3>{s.name}</h3>
-        <a class="gumroad-button" href={gumroad(s.gumroad)}>Get schematic — free</a>
+        <a class="gumroad-button" href={gumroad(s.gumroad)}>Get schematic — {s.price ?? 'free'}</a>
       </div>
     ))}
   </div>
